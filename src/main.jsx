@@ -123,7 +123,7 @@ function Hero() {
       <div className="hero-grid"/>
       <div className="hero-content">
         <motion.div className="availability" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .15 }}>
-          <span className="pulse-dot"/> AVAILABLE FOR LEARNING & OPPORTUNITIES
+          <span className="pulse-dot"/> OPEN TO INTERNSHIPS & COLLABORATION
         </motion.div>
         <motion.p className="eyebrow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .3 }}>HELLO, WORLD. I'M</motion.p>
         <motion.h1 initial={{ opacity: 0, y: 35 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .4, duration: .8 }}>
@@ -133,7 +133,7 @@ function Hero() {
         <div className="typed-line"><span className="prompt">&gt;</span> {typed}<span className="typing-cursor">▍</span></div>
         <motion.p className="hero-description" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }}>
           I'm Robert Mahinay, a BSIT student building web and mobile applications.
-          My projects explore document management, student productivity, and credit investigation. Explore the work below, or get in touch to talk about a project.
+          My projects span document management, student productivity, and credit investigation. I’m looking for internship opportunities and collaborators to build and learn with.
         </motion.p>
         <motion.div className="hero-actions" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.4 }}>
           <a className="button button-primary" href="#projects">EXPLORE MY WORK <ArrowUpRight size={17}/></a>

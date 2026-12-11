@@ -6,24 +6,24 @@ export default function ProjectStories() {
   return <div className="project-stories">
     <motion.article className="project-card project-story featured-project" initial={{opacity:0,y:35}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.1}} transition={{duration:.65}} aria-labelledby="geofin-title">
       <div className="story-intro">
-        <div className="project-topline"><span>FEATURED CAPSTONE</span><span className="project-status">CONCEPT & PROPOSED SCOPE</span></div>
+        <div className="project-topline"><span>FEATURED CAPSTONE · PROGRAMMER</span><span className="project-status">BUILT FOR RV EMPIRE</span></div>
         <h3 id="geofin-title">GEOFIN360<span className="green">.</span></h3>
-        <p className="story-lead">Connecting credit applications with the fieldwork behind them.</p>
-        <p>A digital credit investigation concept for Filipino retail dealers. The proposed system brings application management, location verification, agent routing, and credit scoring into one workflow.</p>
+        <p className="story-lead">From product selection to installment tracking.</p>
+        <p>As a programmer on GEOFIN360, I work on connecting RV Empire’s credit applications, evidence review, field investigation, and installment tracking in one system.</p>
         <div className="tag-list">{['React','PHP','MySQL','AI','Geolocation'].map(tag=><span key={tag}>{tag}</span>)}</div>
       </div>
-      <div className="concept-workflow" aria-label="Proposed GEOFIN360 workflow">
-        <span className="workflow-label">PROPOSED WORKFLOW</span>
-        <ol><li><strong>Application</strong><span>Capture the information needed for an investigation.</span></li><li><strong>Field verification</strong><span>Coordinate agent visits and verify the location.</span></li><li><strong>Review</strong><span>Bring findings together to support a credit assessment.</span></li></ol>
-        <p>Concept diagram · not a product screenshot</p>
+      <div className="concept-workflow" aria-label="GEOFIN360 application-to-installment workflow">
+        <span className="workflow-label">HOW THE SYSTEM WORKS</span>
+        <ol><li><strong>Apply & track</strong><span>Select a product, submit documents, pin a household location, and track the application.</span></li><li><strong>Review & investigate</strong><span>Managers review evidence and credit scores. When CI is required, assign the highest-ranked eligible agent—or keep the case pending if none is available.</span></li><li><strong>Approve & track installments</strong><span>Generate an installment schedule after approval. Managers record payments received outside the app, with excess carried forward.</span></li></ol>
+        <p>Workflow diagram · not a product screenshot</p>
       </div>
       <details className="case-study">
         <summary>Explore the case study <ChevronDown size={19}/></summary>
         <div className="case-study-content">
-          <section><h4>The problem being explored</h4><p>How can a retail dealer connect a credit application with the information collected during a field investigation? GEOFIN360 explores a shared workflow for applications, visits, and assessment.</p></section>
-          <section><h4>Who it is for</h4><p>Filipino retail dealers and the agents involved in credit investigation. The concept focuses on connecting office-based application work with location-based field verification.</p></section>
-          <section><h4>The proposed approach</h4><p>Keep applications and investigation findings together, use geolocation to support verification, and coordinate agent routes. AI-assisted credit scoring is part of the proposed scope.</p></section>
-          <section><h4>Current status</h4><p>This case study describes the concept and intended scope. It does not present the proposed capabilities as shipped features or claim measured results. A public demo is not linked yet.</p></section>
+          <section><h4>The problem & my role</h4><p>RV Empire’s process connects applicants, managers, and credit investigation agents. My role is programmer. GEOFIN360 brings the application, supporting evidence, investigation assignment, and installment records into a connected workflow.</p></section>
+          <section><h4>What currently works</h4><p>Applicants can submit and track their applications. Managers can review evidence and credit scores. Financial review determines whether CI is needed; the system assigns the highest-ranked eligible agent or leaves the case pending. Approved applications can generate installment schedules, and managers can record externally received payments with excess carried forward.</p></section>
+          <section><h4>The challenge: reliable local AI data</h4><p>Public credit datasets enabled an experimental credit-risk preview, but those results do not establish repayment-prediction accuracy for RV Empire applicants. Reliable local data is still needed to train and validate the AI for that setting.</p></section>
+          <section><h4>A separate gap in routing data</h4><p>The routing model needs timed, completed, and reviewed CI visits to learn investigation duration. The last local check found zero recorded visit timings; the production count remains unverified. Agent assignment is working, but that does not establish the routing model’s predictive performance.</p></section>
         </div>
       </details>
       <a className="project-source-link story-contact" href="#contact">DISCUSS GEOFIN360 <Mail size={16}/></a>
