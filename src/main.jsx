@@ -53,7 +53,7 @@ const reveal = {
 function BootScreen({ onComplete }) {
   const [line, setLine] = useState(0);
   const lines = [
-    "INITIALIZING BROBERT-404...",
+    "INITIALIZING ROBERT MAHINAY...",
     "LOADING DEVELOPER MODULES...",
     "CHECKING BUG DATABASE... TOO MANY TO COUNT.",
     "ESTABLISHING CONNECTION...",
@@ -94,7 +94,7 @@ function Navbar() {
   return (
     <header className="nav-wrap">
       <nav className="nav container">
-        <a className="brand" href="#home"><span className="brand-bracket">[</span>BB<span className="brand-dot">.</span>404<span className="brand-bracket">]</span></a>
+        <a className="brand" href="#home"><span className="brand-bracket">[</span>R<span className="brand-dot">.</span>M<span className="brand-bracket">]</span></a>
         <div className={`nav-links ${open ? "open" : ""}`}>
           {links.map((link, i) => <a key={link} href={`#${link.toLowerCase()}`} onClick={() => setOpen(false)}><small>0{i + 1}</small>{link}</a>)}
           <a className="nav-cta" href="#contact" onClick={() => setOpen(false)}>LET'S TALK <ArrowUpRight size={14}/></a>
@@ -130,8 +130,8 @@ function Hero() {
         </motion.div>
         <motion.p className="eyebrow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .3 }}>HELLO, WORLD. I'M</motion.p>
         <motion.h1 initial={{ opacity: 0, y: 35 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .4, duration: .8 }}>
-          BRO<span className="outline-word">BERT</span><span className="green">.</span><br/>
-          <span className="hero-sub">404<span className="blink">_</span></span>
+          RO<span className="outline-word">BERT</span><span className="green">.</span><br/>
+          <span className="hero-sub">MAHINAY<span className="blink">_</span></span>
         </motion.h1>
         <div className="typed-line"><span className="prompt">&gt;</span> {typed}<span className="typing-cursor">▍</span></div>
         <motion.p className="hero-description" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }}>
@@ -148,10 +148,10 @@ function Hero() {
         </motion.div>
       </div>
       <motion.div className="hero-terminal" initial={{ opacity: 0, x: 35, rotate: 2 }} animate={{ opacity: 1, x: 0, rotate: 0 }} transition={{ delay: .8, duration: .8 }}>
-        <div className="terminal-top"><div className="terminal-dots"><i/><i/><i/></div><span>developer@brobert:~</span><span className="terminal-live">LIVE</span></div>
+        <div className="terminal-top"><div className="terminal-dots"><i/><i/><i/></div><span>developer@robert:~</span><span className="terminal-live">LIVE</span></div>
         <div className="terminal-body">
           <p><span className="term-purple">const</span> developer = {'{'}</p>
-          <p className="indent"><span className="term-blue">name</span>: <span className="term-yellow">'BroBert'</span>,</p>
+          <p className="indent"><span className="term-blue">name</span>: <span className="term-yellow">'Robert Mahinay'</span>,</p>
           <p className="indent"><span className="term-blue">role</span>: <span className="term-yellow">'BSIT Student'</span>,</p>
           <p className="indent"><span className="term-blue">focus</span>: [</p>
           <p className="indent2"><span className="term-yellow">'Web Development'</span>,</p>
@@ -340,14 +340,14 @@ function Contact() {
           <a className="button button-primary" href={`mailto:${email}`}>SEND A MESSAGE <ArrowUpRight size={17}/></a>
           <button className="button button-ghost" onClick={copyEmail}>{copied ? "COPIED!" : "COPY EMAIL"} <Mail size={16}/></button>
         </div>
-        <div className="contact-terminal"><span className="green">brobert@portfolio:~$</span> ./start_a_conversation.sh <span className="typing-cursor">▍</span></div>
+        <div className="contact-terminal"><span className="green">robert@portfolio:~$</span> ./start_a_conversation.sh <span className="typing-cursor">▍</span></div>
       </div>
     </section>
   );
 }
 
 function Footer() {
-  return <footer className="footer"><div className="container footer-inner"><a className="brand" href="#home"><span className="brand-bracket">[</span>BB<span className="brand-dot">.</span>404<span className="brand-bracket">]</span></a><span>DESIGNED & BUILT WITH CURIOSITY (AND A FEW BUGS).</span><a className="github-profile-link" href={githubUrl} target="_blank" rel="noopener noreferrer"><Github size={16}/> GITHUB / Mx4g3 <ArrowUpRight size={14}/></a><a href="#home">BACK TO TOP ↑</a><small>© {new Date().getFullYear()} BROBERT-404. ALL SYSTEMS NOMINAL.</small></div></footer>;
+  return <footer className="footer"><div className="container footer-inner"><a className="brand" href="#home"><span className="brand-bracket">[</span>R<span className="brand-dot">.</span>M<span className="brand-bracket">]</span></a><span>DESIGNED & BUILT WITH CURIOSITY (AND A FEW BUGS).</span><a className="github-profile-link" href={githubUrl} target="_blank" rel="noopener noreferrer"><Github size={16}/> GITHUB / Mx4g3 <ArrowUpRight size={14}/></a><a href="#home">BACK TO TOP ↑</a><small>© {new Date().getFullYear()} ROBERT MAHINAY. ALL SYSTEMS NOMINAL.</small></div></footer>;
 }
 
 function App() {
