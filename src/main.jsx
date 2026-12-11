@@ -8,6 +8,10 @@ import {
   MapPin, GraduationCap, Sparkles, ChevronRight, Activity
 } from "lucide-react";
 import "./styles.css";
+import {ThemeProvider, useTheme} from "./theme/ThemeContext";
+import ThemeCustomizer from "./theme/ThemeCustomizer";
+import {ThemeBackground, ThemeCursor, SectionTransitions} from "./theme/ThemeEffects";
+import "./theme/theme.css";
 
 const githubUrl = "https://github.com/Mx4g3";
 
@@ -78,16 +82,6 @@ function BootScreen({ onComplete }) {
   );
 }
 
-function CursorGlow() {
-  const [pos, setPos] = useState({ x: -200, y: -200 });
-  useEffect(() => {
-    const move = e => setPos({ x: e.clientX, y: e.clientY });
-    window.addEventListener("mousemove", move);
-    return () => window.removeEventListener("mousemove", move);
-  }, []);
-  return <div className="cursor-glow" style={{ transform: `translate3d(${pos.x - 180}px, ${pos.y - 180}px, 0)` }} />;
-}
-
 function Navbar() {
   const [open, setOpen] = useState(false);
   const links = ["About", "Skills", "Projects", "Journey", "Contact"];
@@ -112,7 +106,9 @@ function SectionLabel({ number, children }) {
 function Hero() {
   const [typed, setTyped] = useState("");
   const phrase = "I don't fix bugs, i create new ones and call them features";
+  const {reduced} = useTheme();
   useEffect(() => {
+    if (reduced) { setTyped(phrase); return; }
     let i = 0;
     const timer = setInterval(() => {
       i++;
@@ -120,7 +116,7 @@ function Hero() {
       if (i >= phrase.length) clearInterval(timer);
     }, 65);
     return () => clearInterval(timer);
-  }, []);
+  }, [reduced]);
   return (
     <section className="hero container" id="home">
       <div className="hero-grid"/>
@@ -352,18 +348,20 @@ function Footer() {
 
 function App() {
   const [booted, setBooted] = useState(false);
-  const reduceMotion = useReducedMotion();
+  const {reduced: reduceMotion, settings} = useTheme();
   useEffect(() => {
     if (reduceMotion) return;
-    const lenis = new Lenis({ duration: 1.15, smoothWheel: true, wheelMultiplier: 0.9 });
+    const lenis = new Lenis({ duration: settings.animation === "high" ? 1.5 : 1.15, smoothWheel: true, wheelMultiplier: 0.9 });
     let rafId;
     const raf = time => { lenis.raf(time); rafId = requestAnimationFrame(raf); };
     rafId = requestAnimationFrame(raf);
     return () => { cancelAnimationFrame(rafId); lenis.destroy(); };
-  }, [reduceMotion]);
+  }, [reduceMotion, settings.animation]);
   return <><AnimatePresence>{!booted && <BootScreen onComplete={() => setBooted(true)}/>}</AnimatePresence>
-    <div className="app-shell"><div className="scanlines"/><CursorGlow/><Navbar/><main><Hero/><About/><Skills/><Projects/><Journey/><Contact/></main><Footer/></div>
+    <div className="app-shell"><ThemeBackground/><div className="scanlines"/><Navbar/><main><Hero/><About/><Skills/><Projects/><Journey/><Contact/></main><Footer/></div><ThemeCursor/><SectionTransitions/><ThemeCustomizer/>
   </>;
 }
 
-createRoot(document.getElementById("root")).render(<React.StrictMode><App/></React.StrictMode>);
+const root = import.meta.hot?.data.root ?? createRoot(document.getElementById("root"));
+if (import.meta.hot) import.meta.hot.data.root = root;
+root.render(<React.StrictMode><ThemeProvider><App/></ThemeProvider></React.StrictMode>);
