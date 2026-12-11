@@ -111,7 +111,7 @@ function SectionLabel({ number, children }) {
 
 function Hero() {
   const [typed, setTyped] = useState("");
-  const phrase = "I build things for the web.";
+  const phrase = "I don't fix bugs, i create new ones and call them features";
   useEffect(() => {
     let i = 0;
     const timer = setInterval(() => {
