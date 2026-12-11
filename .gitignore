@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.playwright-mcp/
+.env
+.env.*
+!.env.example
+*.log
+*.tar.gz
+published-site/
+github-publish/
