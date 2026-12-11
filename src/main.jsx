@@ -8,6 +8,7 @@ import {
   MapPin, GraduationCap, Sparkles, ChevronRight, Activity
 } from "lucide-react";
 import "./styles.css";
+import ProjectStories from "./ProjectStories";
 import {ThemeProvider, useTheme} from "./theme/ThemeContext";
 import ThemeCustomizer from "./theme/ThemeCustomizer";
 import {ThemeBackground, ThemeCursor, SectionTransitions} from "./theme/ThemeEffects";
@@ -131,8 +132,8 @@ function Hero() {
         </motion.h1>
         <div className="typed-line"><span className="prompt">&gt;</span> {typed}<span className="typing-cursor">▍</span></div>
         <motion.p className="hero-description" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }}>
-          BSIT student. Developer in progress. Professional bug negotiator.
-          Turning ideas into digital experiences, one commit at a time.
+          I'm Robert Mahinay, a BSIT student building web and mobile applications.
+          My projects explore document management, student productivity, and credit investigation. Explore the work below, or get in touch to talk about a project.
         </motion.p>
         <motion.div className="hero-actions" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.4 }}>
           <a className="button button-primary" href="#projects">EXPLORE MY WORK <ArrowUpRight size={17}/></a>
@@ -263,18 +264,8 @@ function Projects() {
   return (
     <section className="section container" id="projects">
       <SectionLabel number="03">FEATURED PROJECT & GITHUB BUILDS</SectionLabel>
-      <article className="project-card green featured-project">
-        <div className="project-number"><Cpu size={23}/></div>
-        <div className="project-main">
-          <div className="project-topline"><span>FEATURED PROJECT</span><span className="project-status">CAPSTONE CONCEPT</span></div>
-          <h3>GEOFIN360<span className="green">.</span></h3>
-          <p>A digital credit investigation concept for Filipino retail dealers, combining application management, geolocation verification, agent routing, and credit scoring.</p>
-          <div className="tag-list">{["React", "PHP", "MySQL", "AI", "Geolocation"].map(tag => <span key={tag}>{tag}</span>)}</div>
-          <a className="project-source-link" href="#contact">ASK ME ABOUT THIS PROJECT <Mail size={16}/></a>
-        </div>
-        <div className="project-symbol" aria-hidden="true"><Globe size={48}/></div>
-      </article>
-      <div className="section-heading-row"><h2>Things I've been <span className="muted">building.</span></h2><a className="github-profile-link" href={githubUrl} target="_blank" rel="noopener noreferrer"><Github size={17}/> @Mx4g3 <ArrowUpRight size={16}/></a></div>
+      <ProjectStories/>
+      <div className="section-heading-row"><h2>More from <span className="muted">my GitHub.</span></h2><a className="github-profile-link" href={githubUrl} target="_blank" rel="noopener noreferrer"><Github size={17}/> @Mx4g3 <ArrowUpRight size={16}/></a></div>
       <div className="projects-list">
         {repositoryList.map((project) => <motion.article className={`project-card ${project.accent}`} key={project.url} initial={{ opacity: 0, y: 35 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .65 }}>
           <div className="project-number">{project.number}</div>
